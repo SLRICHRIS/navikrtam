@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ncm-sd-rag"
+version = "0.1.2"
+description = "navīkṛtam hierarchical passage selector with an explicit abstention address"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=2.2,<3"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Artificial Intelligence"]
+
+[project.scripts]
+ncm-sd-rag = "ncm_sd_rag.__main__:main"
+
+[tool.setuptools]
+packages = ["ncm_sd_rag"]
+
+[tool.setuptools.package-data]
+ncm_sd_rag = ["weights.npz"]

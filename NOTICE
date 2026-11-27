@@ -1,0 +1,54 @@
+navīkṛtam (NCM + SD-RAG passage selector)
+Copyright 2026 NCM + SD-RAG contributors.
+
+Original project code, documentation and exported numerical model parameters
+are distributed under the Apache License, Version 2.0, to the extent of the
+contributors' rights. See LICENSE. This grant covers the contributors' work.
+Third-party material retains its own terms.
+
+Training data attribution
+
+Google Research and the Natural Questions authors released Natural Questions
+under Creative Commons Attribution-ShareAlike 3.0 Unported (CC BY-SA 3.0).
+Credit for the Wikipedia article text belongs to the contributors of each
+article. The source distribution retains the article title and Wikipedia
+revision URL in each data row. Each linked article's history identifies its
+contributors.
+
+Natural Questions dataset and download
+https://ai.google.com/research/NaturalQuestions/download
+Tom Kwiatkowski et al. (2019), Natural Questions: A Benchmark for Question
+Answering Research. https://aclanthology.org/Q19-1026/
+Dataset license
+https://creativecommons.org/licenses/by-sa/3.0/
+
+The training extract and any reproduced Natural Questions examples carry
+CC BY-SA 3.0. The project selected records and top-level passages from one
+training shard, removed markup, joined visible tokens, projected answer
+offsets and grouped records into local splits. Original question, passage and
+annotation identifiers and article revision URLs support attribution and
+reproduction. The source distribution supplies the data provenance and full
+data license in reproduction/project/training_data/.
+
+Regulatory benchmarking uses source information from the European Union,
+the European Commission, the Medical Device Coordination Group and the U.S.
+Food and Drug Administration. The benchmark selected publisher questions,
+normalized spacing and added retrieval dates, citation labels and model
+results. Its EU sources include the Commission Directorate-General for
+Health and Food Safety's Q&A on the implementation of Regulation (EU)
+2023/607 (revision 2, July 2024) and MDCG 2023-3 Rev.2 (January 2025).
+Credit for EU-owned source text belongs to the European Union. Its reuse is
+subject to the applicable document notice and CC BY 4.0 where applicable.
+https://creativecommons.org/licenses/by/4.0/
+The FDA questions were taken from the Center for Devices and Radiological
+Health's guidance on Medical Device Reporting for Manufacturers.
+https://www.fda.gov/media/86420/download
+
+Rights in the original source texts, official marks and third-party content
+remain with their respective holders. The model was trained on Natural
+Questions. References identify sources and imply no publisher endorsement.
+
+Publisher source policies
+https://eur-lex.europa.eu/content/legal-notice/legal-notice.html?locale=en
+https://commission.europa.eu/legal-notice_en
+https://www.fda.gov/about-fda/about-website/website-policies
