@@ -8,6 +8,8 @@ import streamlit as st
 from ncm_sd_rag import MODEL_ID, MODEL_NAME, Selector
 from service.metrics import RankMetrics
 from review_ranker import review_order
+from pool_retrieval import retrieve
+import re
 
 
 EXAMPLES = Path(__file__).resolve().parent / "examples"
@@ -96,8 +98,39 @@ def rank():
         metrics.observe(status, decision, perf_counter() - started)
 
 
+def load_article_pool():
+    state = st.session_state
+    question = state["pool_question"].strip()
+    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", state["pool_text"].strip()) if p.strip()]
+    if not question or not 1 <= len(paragraphs) <= 400:
+        state["pool_issue"] = "Enter a question and between 1 and 400 passages separated by blank lines."
+        return
+    if any(len(p) > 131072 for p in paragraphs):
+        state["pool_issue"] = "Each passage must be at most 131072 characters."
+        return
+    passages = [{"id": str(i), "title": state["pool_title"], "text": p}
+                for i, p in enumerate(paragraphs, 1)]
+    top = retrieve(question, passages)
+    for slot in list(state["slots"]):
+        remove_passage(slot)
+    state["case"] = BLANK
+    state["question"] = question
+    for passage in top:
+        add_passage(passage)
+    state.pop("pool_issue", None)
+    rank()
+
+
 def show_inputs():
     st.subheader("Rank passages")
+    with st.expander("Retrieve from a full article"):
+        st.caption("Paste passages from one English article in their original order. Source IDs are their original positions.")
+        st.text_input("Article question", key="pool_question", max_chars=8192)
+        st.text_input("Article title (optional)", key="pool_title", max_chars=4096)
+        st.text_area("Article passages, separated by blank lines", key="pool_text", max_chars=500000)
+        st.button("Retrieve and rank", on_click=load_article_pool)
+        if "pool_issue" in st.session_state:
+            st.error(st.session_state["pool_issue"])
     st.selectbox("Starting point", [WIMBLEDON, HIGH_CASTLE, BLANK], key="case",
                  on_change=load_case, help="Selecting a starting point replaces the current editor contents.")
     st.text_area("Question", key="question", max_chars=8192, height=80, on_change=clear_result)
@@ -175,6 +208,12 @@ def main():
             st.write("Natural Questions, correct first passage among 88 answerable test questions: "
                      "retriever 28, experimental pairwise reranker 27, neural selector 22 before abstention. "
                      "On 95 answerable validation questions the reranker scored 27 versus 22 for retrieval.")
+            st.write("Full-article retrieval on 88 answerable Natural Questions test queries: "
+                     "the learned retriever placed a gold passage in the top five for 74, versus 60 for BM25. "
+                     "It ranked a gold passage first for 36, versus 28. These measures precede neural selection.")
+            st.write("Across all 189 test questions, the neural selector accepted 15 learned shortlists "
+                     "and chose a correct passage twice. With BM25 it chose correctly 3 times in 18 selections. "
+                     "Use the shortlist for human review.")
             st.caption(f"Model ID: {MODEL_ID}")
         with st.expander("Process metrics"):
             st.caption("Aggregate submissions, errors, decisions and latency since this Streamlit "
