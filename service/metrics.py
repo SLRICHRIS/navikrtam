@@ -1,4 +1,4 @@
-"""Process-local Prometheus metrics for POST /v1/rank."""
+"""Process-local rank metrics shared by the HTTP API and Streamlit."""
 from bisect import bisect_left
 from threading import Lock
 from time import perf_counter
@@ -14,20 +14,44 @@ class RankMetrics:
         self._decisions = {"selected": 0, "abstain": 0}
         self._buckets = [0] * (len(self.bounds) + 1)
         self._elapsed = 0.0
+        self._success_buckets = [0] * (len(self.bounds) + 1)
+        self._success_elapsed = 0.0
 
     def observe(self, status, decision, seconds):
+        # Only HTTP codes and the incomplete-response sentinel are label values.
+        if not (isinstance(status, str) and len(status) == 3 and status.isascii()
+                and status.isdigit() and 100 <= int(status) <= 599):
+            status = "no_response"
+        bucket = bisect_left(self.bounds, seconds)
         with self._lock:
             self._requests[status] = self._requests.get(status, 0) + 1
-            if status == "200" and decision in self._decisions:
-                self._decisions[decision] += 1
-            self._buckets[bisect_left(self.bounds, seconds)] += 1
+            if status == "200":
+                self._success_buckets[bucket] += 1
+                self._success_elapsed += seconds
+                if decision in self._decisions:
+                    self._decisions[decision] += 1
+            self._buckets[bucket] += 1
             self._elapsed += seconds
 
     def summary(self):
         """Return a consistent snapshot for a human-readable operator view."""
         with self._lock:
             total = sum(self._requests.values())
-            return {"requests": total, "errors": total - self._requests["200"],
+            successes = self._requests["200"]
+            rejected = sum(count for status, count in self._requests.items() if status.startswith("4"))
+            eligible = total - rejected
+            p95 = None
+            if successes:
+                remaining = (95 * successes + 99) // 100
+                for bound, count in zip((*self.bounds, float("inf")), self._success_buckets, strict=True):
+                    remaining -= count
+                    if remaining <= 0:
+                        p95 = bound
+                        break
+            return {"requests": total, "errors": total - successes,
+                    "client_errors": rejected, "service_failures": eligible - successes,
+                    "eligible": eligible, "availability": successes / eligible if eligible else None,
+                    "success_p95_upper_seconds": p95,
                     "selected": self._decisions["selected"], "abstained": self._decisions["abstain"],
                     "mean_latency_seconds": self._elapsed / total if total else None}
 
@@ -37,6 +61,8 @@ class RankMetrics:
             decisions = dict(self._decisions)
             buckets = tuple(self._buckets)
             elapsed = self._elapsed
+            success_buckets = tuple(self._success_buckets)
+            success_elapsed = self._success_elapsed
         rows = [
             "# HELP navikrtam_rank_requests_total Rank requests handled by this worker by HTTP status.",
             "# TYPE navikrtam_rank_requests_total counter",
@@ -49,14 +75,19 @@ class RankMetrics:
         ))
         for decision, count in sorted(decisions.items()):
             rows.append(f'navikrtam_rank_decisions_total{{decision="{decision}"}} {count}')
-        metric = "navikrtam_rank_request_duration_seconds"
-        rows.extend((f"# HELP {metric} Rank request latency observed inside the application.",
-                     f"# TYPE {metric} histogram"))
-        cumulative = 0
-        for bound, count in zip((*self.bounds, "+Inf"), buckets, strict=True):
-            cumulative += count
-            rows.append(f'{metric}_bucket{{le="{bound}"}} {cumulative}')
-        rows.extend((f"{metric}_sum {elapsed:.12g}", f"{metric}_count {cumulative}"))
+        histograms = (
+            ("navikrtam_rank_request_duration_seconds", "Rank request latency observed inside the application.",
+             buckets, elapsed),
+            ("navikrtam_rank_success_duration_seconds", "Latency of completed successful rank requests.",
+             success_buckets, success_elapsed),
+        )
+        for metric, description, counts, seconds in histograms:
+            rows.extend((f"# HELP {metric} {description}", f"# TYPE {metric} histogram"))
+            cumulative = 0
+            for bound, count in zip((*self.bounds, "+Inf"), counts, strict=True):
+                cumulative += count
+                rows.append(f'{metric}_bucket{{le="{bound}"}} {cumulative}')
+            rows.extend((f"{metric}_sum {seconds:.12g}", f"{metric}_count {cumulative}"))
         return "\n".join(rows) + "\n"
 
 
@@ -70,19 +101,24 @@ class ObserveRankRequests:
             return await self.app(scope, receive, send)
         started = perf_counter()
         status = "no_response"
+        started_status = None
+        trailers = False
 
         async def capture(event):
-            nonlocal status
-            if event["type"] == "http.response.start":
-                status = str(event["status"])
+            nonlocal status, started_status, trailers
             await send(event)
+            if event["type"] == "http.response.start":
+                started_status = str(event["status"])
+                trailers = event.get("trailers", False)
+            elif event["type"] == "http.response.body" and not trailers and not event.get("more_body", False):
+                status = started_status or "no_response"
+            elif event["type"] == "http.response.trailers" and not event.get("more_trailers", False):
+                status = started_status or "no_response"
 
         try:
             await self.app(scope, receive, capture)
         except Exception:
-            # Unhandled failures received before response start are converted
-            # to a 500 by the ASGI server's outer error handler.
-            if status == "no_response":
+            if started_status is None:
                 status = "500"
             raise
         finally:
