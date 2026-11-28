@@ -10,6 +10,10 @@ These studies ask three questions. Can a retriever put useful evidence in a shor
 | [Position replication](position_replication.md) | On 1,000 questions across 100 new Wikipedia articles, retraining without explicit passage position improved rank-one retrieval by 16.1 percentage points (95% interval 12.6–19.7). | [Locked protocol](position_protocol.md) · [Script](../tools/position_replication.py) · [Results](position_results.json) |
 | [Commercial contract transfer](cuad_transfer.md) | On 1,244 answerable CUAD questions across 102 contracts, the same rank-one comparison yielded +0.4 percentage points (95% interval −2.4 to +3.4). | [Locked protocol](cuad_protocol.md) · [Script](../tools/cuad_transfer.py) · [Results](cuad_results.json) |
 
+## Human reviewer study
+
+The [blinded reviewer study](reviewer_study/README.md) compares navīkṛtam and BM25 on time to a correct source and acceptance of unsupported evidence. Its protocol, materials and analysis are separate from the completed benchmark studies.
+
 ## Interpreting the evidence
 
 **Retrieval.** Rank-one and top-five measures describe where a reference passage appears. The Wikipedia studies supply the relevant article. The contract study supplies the relevant agreement and averages results equally across contracts. Its primary measure counts a window containing the midpoint of any annotated clause. A second measure requires the entire span.
