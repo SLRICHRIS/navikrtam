@@ -1,0 +1,14 @@
+{
+  "bm25": {
+    "questions": 189,
+    "selected": 18,
+    "correct_selected": 3,
+    "correct_null": 91
+  },
+  "learned": {
+    "questions": 189,
+    "selected": 15,
+    "correct_selected": 2,
+    "correct_null": 91
+  }
+}
