@@ -1,0 +1,89 @@
+name: Staging export incident alert
+on:
+  push:
+    branches: [ops/staging-incident-drill]
+    paths:
+      - .github/workflows/stage-incident.yml
+      - .github/workflows/stage-alert.yml
+      - ops/drill/**
+permissions:
+  actions: read
+
+jobs:
+  observe:
+    name: Verify staging evidence and notify the responder
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Find the matching staging run and validate its monitor evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/actions"
+          deadline=$((SECONDS + 600))
+          host_run=""
+          artifact_id=""
+          echo "Alert observer $GITHUB_RUN_ID is watching $GITHUB_SHA."
+          while (( SECONDS < deadline )); do
+            if [[ -z "$host_run" ]]; then
+              if ! runs=$(gh api --method GET "$api/runs" -f head_sha="$GITHUB_SHA" -f branch="$GITHUB_REF_NAME" -f event=push -f per_page=100); then
+                sleep 8
+                continue
+              fi
+              host_run=$(jq -r --arg sha "$GITHUB_SHA" --arg branch "$GITHUB_REF_NAME" '
+                [.workflow_runs[] | select(.path == ".github/workflows/stage-incident.yml" and
+                  .head_sha == $sha and .head_branch == $branch and .event == "push")] |
+                first | .id // empty' <<< "$runs")
+              if [[ -n "$host_run" ]]; then
+                echo "Matched staging host run $host_run."
+              fi
+            fi
+            if [[ -n "$host_run" ]]; then
+              if artifacts=$(gh api "$api/runs/$host_run/artifacts?per_page=100"); then
+                artifact_id=$(jq -r '[.artifacts[] | select(.name == "detected-export-fault" and .expired == false)] | first | .id // empty' <<< "$artifacts")
+                if [[ -n "$artifact_id" ]]; then break; fi
+              fi
+            fi
+            sleep 8
+          done
+          if [[ -z "$artifact_id" ]]; then
+            echo "::error title=Staging observer unavailable::Timed out waiting for correlated detection evidence. Export failure is unconfirmed."
+            exit 2
+          fi
+          gh api "$api/artifacts/$artifact_id/zip" > "$RUNNER_TEMP/detection.zip"
+          python - "$RUNNER_TEMP/detection.zip" "$host_run" "$GITHUB_SHA" <<'PY'
+          from datetime import datetime, timedelta
+          import json
+          import sys
+          from zipfile import ZipFile
+
+          archive, host_run, head_sha = sys.argv[1:]
+          with ZipFile(archive) as evidence:
+              files = [item for item in evidence.infolist() if not item.is_dir()]
+              if len(files) != 1 or not files[0].filename.endswith(".json") or files[0].file_size > 32_768:
+                  raise ValueError("Expected one small JSON incident record")
+              record = json.loads(evidence.read(files[0]))
+          if not isinstance(record, dict) or (
+              str(record.get("run_id")) != host_run
+              or record.get("head_sha") != head_sha
+              or record.get("event") != "export_fault_detected"
+              or record.get("reason") != "review_contract"
+          ):
+              raise ValueError("The incident record does not match this run and export failure")
+          timestamps = {}
+          for key in ("fault_started_at_utc", "detected_at_utc"):
+              if key in record:
+                  value = datetime.fromisoformat(record[key].replace("Z", "+00:00"))
+                  if value.utcoffset() != timedelta(0):
+                      raise ValueError(f"{key} must include an explicit UTC timezone")
+                  timestamps[key] = value
+          if len(timestamps) == 2 and timestamps["detected_at_utc"] < timestamps["fault_started_at_utc"]:
+              raise ValueError("Detection timestamp predates the staging fault")
+          print(f"Confirmed staging export contract failure in host run {host_run} at {head_sha}.")
+          PY
+      - name: Send the confirmed staging alert through GitHub failed-workflow notifications
+        run: |
+          echo "::error title=Staging export incident::Authenticated review download violated its contract. This is an isolated incident drill."
+          exit 1
