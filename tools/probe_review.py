@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 import time
+from urllib.parse import urlsplit
 
 from playwright.sync_api import Error as BrowserError, TimeoutError as BrowserTimeout, sync_playwright
 
@@ -29,8 +30,8 @@ def verify_export(payload):
         raise ValueError("Exported review or prediction failed its contract")
 
 
-def app_frame(page):
-    deadline = time.monotonic() + 60
+def app_frame(page, timeout_seconds=60):
+    deadline = time.monotonic() + timeout_seconds
     while time.monotonic() < deadline:
         for frame in page.frames:
             try:
@@ -46,14 +47,31 @@ def app_frame(page):
     raise BrowserTimeout("Application heading did not appear")
 
 
-def journey(browser, url, expected_revision, output):
+def check_signed_out_entry(browser):
+    """Check only the provider's anonymous access page for our private URL."""
+    page = browser.new_page()
+    try:
+        page.goto(APP_URL, wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_url(re.compile(r"^https://share\.streamlit\.io/"), timeout=60000)
+        body = page.locator("body")
+        for signal in (r"sign in|log in", r"access|permission"):
+            body.get_by_text(re.compile(signal, re.I)).first.wait_for(timeout=15000)
+        location = urlsplit(page.url)
+        if (location.scheme, location.hostname) != ("https", "share.streamlit.io"):
+            raise ValueError("Streamlit did not finish on its expected access page")
+        print("PASS: signed-out visitor reached Streamlit's access page. Application health and revision are unknown.")
+    finally:
+        page.close()
+
+
+def journey(browser, url, expected_revision, output, operator_sign_in=False):
     started = time.monotonic()
     context = browser.new_context(accept_downloads=True)
     try:
         page = context.new_page()
         page.set_default_timeout(15000)
         page.goto(url, wait_until="domcontentloaded", timeout=45000)
-        app = app_frame(page)
+        app = app_frame(page, 300 if operator_sign_in else 60)
         # Streamlit renders expanders as details/summary and its accessible role
         # varies by browser. Match their visible labels.
         app.get_by_text("Process metrics", exact=True).click()
@@ -121,6 +139,9 @@ def journey(browser, url, expected_revision, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default=APP_URL)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--private-entry", action="store_true", help="Check only the signed-out Streamlit access page")
+    mode.add_argument("--operator-sign-in", action="store_true", help="Open a temporary visible browser for an invited viewer")
     parser.add_argument("--expected-revision")
     parser.add_argument("--output", type=Path, help="Directory for aggregate metrics and probe metadata")
     parser.add_argument("--browser-path", help="Optional system Chromium for local verification")
@@ -128,13 +149,22 @@ def main():
     args = parser.parse_args()
     if args.expected_revision and not re.fullmatch(r"[0-9a-f]{40}", args.expected_revision):
         parser.error("expected revision must be a full Git commit SHA")
+    if args.private_entry and (args.url != APP_URL or args.expected_revision or args.output or args.rollout_wait):
+        parser.error("private-entry checks only the access page at the fixed deployment URL")
+    if args.operator_sign_in:
+        if args.url != APP_URL or not args.expected_revision:
+            parser.error("operator-sign-in requires the fixed production URL and an expected revision")
+        print("Sign in to Streamlit in the temporary browser. The probe will continue when the app opens.", flush=True)
     deadline = time.monotonic() + args.rollout_wait
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(executable_path=args.browser_path)
+        browser = playwright.chromium.launch(executable_path=args.browser_path, headless=not args.operator_sign_in)
         try:
+            if args.private_entry:
+                check_signed_out_entry(browser)
+                return
             while True:
                 try:
-                    journey(browser, args.url, args.expected_revision, args.output)
+                    journey(browser, args.url, args.expected_revision, args.output, args.operator_sign_in)
                     return
                 except (RevisionPending, BrowserTimeout):
                     if time.monotonic() >= deadline:
