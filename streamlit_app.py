@@ -30,6 +30,8 @@ def get_metrics():
 
 
 def clear_result():
+    for key in ("review_sources", "review_ranking", "review_choice", "review_order"):
+        st.session_state.pop(key, None)
     st.session_state.pop("response", None)
     st.session_state.pop("issue", None)
 
@@ -153,7 +155,7 @@ def show_inputs():
 
 
 def show_result():
-    st.subheader("Selection")
+    st.subheader("Evidence review")
     if "issue" in st.session_state:
         # Validation messages describe field rules and do not echo input text.
         st.error(st.session_state["issue"])
@@ -164,21 +166,34 @@ def show_result():
         return
     sources = st.session_state["review_sources"]
     if sources:
-        st.subheader("Passages for review")
-        order = st.radio("Review order", ["Retriever", "Experimental reranker"], horizontal=True)
+        order = st.radio("Review order", ["Retriever", "Experimental reranker"], horizontal=True, key="review_order")
         ranked = sources if order == "Retriever" else st.session_state["review_ranking"]
-        first = ranked[0]
-        st.caption("First passage in the chosen order. Check the text before using it as evidence.")
-        st.text(first["title"] or first["id"])
-        st.text(first["text"])
-        st.table([{"Rank": i, "Source": item["id"]} for i, item in enumerate(ranked, 1)])
-    st.subheader("Neural selector decision")
-    selected = result["decision"] == "selected"
-    if selected:
-        st.success("Source selected")
-        st.text(result["selected_id"])
+        for position, passage in enumerate(ranked, 1):
+            with st.expander(f"{position}. Source {passage['id']}", expanded=position == 1):
+                if passage["title"]:
+                    st.text(passage["title"])
+                st.text(passage["text"])
+        labels = ["Review pending", "Insufficient evidence"] + [f"Source {p['id']}" for p in sources]
+        choice = st.selectbox("Which source supports the answer?", labels, key="review_choice")
+        if choice != labels[0]:
+            selected_id = None if choice == labels[1] else sources[labels.index(choice)-2]["id"]
+            record = {
+                "question": st.session_state["question"],
+                "model_id": result["model_id"],
+                "review_order": [p["id"] for p in ranked],
+                "passages": sources,
+                "reviewer_decision": "insufficient_evidence" if selected_id is None else "source_selected",
+                "reviewer_source_id": selected_id,
+                "model_prediction": result,
+            }
+            st.download_button("Download reviewed evidence", data=json.dumps(record, ensure_ascii=False, indent=2),
+                               file_name="navikrtam-review.json", mime="application/json")
+    st.subheader("Experimental model decision")
+    if result["decision"] == "selected":
+        st.text(f"Model suggestion: source {result['selected_id']}")
     else:
         st.info("The model abstained.")
+    st.caption("On the full-article test, 2 of 15 model suggestions matched the annotated source.")
     rows = [{"Outcome": row["id"], "Probability": f"{row['probability']:.2%}"}
             for row in result["candidates"]]
     rows.append({"Outcome": "Abstain (model)", "Probability": f"{result['null_probability']:.2%}"})
