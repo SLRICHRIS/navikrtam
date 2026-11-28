@@ -1,0 +1,201 @@
+{
+  "schema_version": 1,
+  "arms": {
+    "a": "navikrtam",
+    "b": "bm25"
+  },
+  "cases": [
+    {
+      "id": "c00f4d3f82458",
+      "supported": true,
+      "gold_passage_ids": [
+        "p2"
+      ],
+      "squad_id": "56dda6db66d3e219004dac91",
+      "title": "Institute_of_technology"
+    },
+    {
+      "id": "c011701687db8",
+      "supported": true,
+      "gold_passage_ids": [
+        "p2"
+      ],
+      "squad_id": "572fa91e04bcaa1900d76b68",
+      "title": "Bacteria"
+    },
+    {
+      "id": "c011eabbc67f1",
+      "supported": true,
+      "gold_passage_ids": [
+        "p5"
+      ],
+      "squad_id": "572674d5dd62a815002e859a",
+      "title": "Professional_wrestling"
+    },
+    {
+      "id": "c015d8bb19930",
+      "supported": true,
+      "gold_passage_ids": [
+        "p4"
+      ],
+      "squad_id": "56f9fe9b8f12f31900630049",
+      "title": "Wood"
+    },
+    {
+      "id": "c022fe18b4fd7",
+      "supported": false,
+      "gold_passage_ids": [],
+      "squad_id": "5a8dc5d7df8bba001a0f9bf3",
+      "title": "Richard_Feynman"
+    },
+    {
+      "id": "c02d480ade457",
+      "supported": true,
+      "gold_passage_ids": [
+        "p1"
+      ],
+      "squad_id": "57280c6eff5b5019007d9bba",
+      "title": "Gamal_Abdel_Nasser"
+    },
+    {
+      "id": "c04bc63a2f4cf",
+      "supported": false,
+      "gold_passage_ids": [],
+      "squad_id": "5ad215d8d7d075001a4283b2",
+      "title": "Quran"
+    },
+    {
+      "id": "c04eb4a2ca40e",
+      "supported": false,
+      "gold_passage_ids": [],
+      "squad_id": "5ad18e11645df0001a2d1f12",
+      "title": "Incandescent_light_bulb"
+    },
+    {
+      "id": "c04f4fce1e9c1",
+      "supported": false,
+      "gold_passage_ids": [],
+      "squad_id": "5ace6a0e32bba1001ae4a619",
+      "title": "Printed_circuit_board"
+    },
+    {
+      "id": "c058403f20cee",
+      "supported": false,
+      "gold_passage_ids": [],
+      "squad_id": "5ad4a7fc5b96ef001a109d15",
+      "title": "San_Diego"
+    },
+    {
+      "id": "c06a4d9f79c10",
+      "supported": true,
+      "gold_passage_ids": [
+        "p1"
+      ],
+      "squad_id": "573417154776f41900661845",
+      "title": "Portugal"
+    },
+    {
+      "id": "c0716194d2b63",
+      "supported": false,
+      "gold_passage_ids": [],
+      "squad_id": "5ad0049777cf76001a68676d",
+      "title": "Republic_of_the_Congo"
+    },
+    {
+      "id": "c0787537014e5",
+      "supported": false,
+      "gold_passage_ids": [],
+      "squad_id": "5ad2ab91d7d075001a429e6f",
+      "title": "Nintendo_Entertainment_System"
+    },
+    {
+      "id": "c0815f59be423",
+      "supported": true,
+      "gold_passage_ids": [
+        "p5"
+      ],
+      "squad_id": "570da764df2f5219002ed0c7",
+      "title": "Anti-aircraft_warfare"
+    },
+    {
+      "id": "c0d50f4d53a0d",
+      "supported": true,
+      "gold_passage_ids": [
+        "p3"
+      ],
+      "squad_id": "5728d4c43acd2414000dffad",
+      "title": "Alaska"
+    },
+    {
+      "id": "c0e9d762810c3",
+      "supported": false,
+      "gold_passage_ids": [],
+      "squad_id": "5acd1b6207355d001abf3557",
+      "title": "Arsenal_F.C."
+    },
+    {
+      "id": "c1068c326e36c",
+      "supported": true,
+      "gold_passage_ids": [
+        "p4"
+      ],
+      "squad_id": "572841bd3acd2414000df7db",
+      "title": "LaserDisc"
+    },
+    {
+      "id": "c10aee0a993b9",
+      "supported": false,
+      "gold_passage_ids": [],
+      "squad_id": "5ad417da604f3c001a4003bf",
+      "title": "Affirmative_action_in_the_United_States"
+    },
+    {
+      "id": "c16e796bf3599",
+      "supported": true,
+      "gold_passage_ids": [
+        "p3"
+      ],
+      "squad_id": "5706109452bb891400689845",
+      "title": "Atlantic_City,_New_Jersey"
+    },
+    {
+      "id": "c19366dc0ca6e",
+      "supported": true,
+      "gold_passage_ids": [
+        "p5"
+      ],
+      "squad_id": "57292b8e6aef051400154b2a",
+      "title": "Race_(human_categorization)"
+    },
+    {
+      "id": "c19b6272920b7",
+      "supported": true,
+      "gold_passage_ids": [
+        "p1"
+      ],
+      "squad_id": "5733f55e4776f419006615ab",
+      "title": "Punjab,_Pakistan"
+    },
+    {
+      "id": "c2b147a67c74d",
+      "supported": false,
+      "gold_passage_ids": [],
+      "squad_id": "5ace426332bba1001ae4a0e8",
+      "title": "Ann_Arbor,_Michigan"
+    },
+    {
+      "id": "c3212bfe289cf",
+      "supported": false,
+      "gold_passage_ids": [],
+      "squad_id": "5a81f82431013a001a334fff",
+      "title": "Phonology"
+    },
+    {
+      "id": "c519104129d7f",
+      "supported": false,
+      "gold_passage_ids": [],
+      "squad_id": "5ad600cb5b96ef001a10b00e",
+      "title": "Comprehensive_school"
+    }
+  ]
+}

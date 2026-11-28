@@ -1,0 +1,1013 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "c00f4d3f82458",
+      "question": "What was the first institute of technology in the world?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "The institutes of technology and polytechnics have been in existence since at least the 18th century, but became popular after World War II with the expansion of engineering and applied science education, associated with the new needs created by industrialization."
+        },
+        {
+          "id": "p2",
+          "text": "The world's first institution of technology, the Berg-Schola (today its legal successor is the University of Miskolc) was founded by the Court Chamber of Vienna in Selmecbánya, Kingdom of Hungary in 1735 in order to train specialists of precious metal and copper mining according to the requirements of the industrial revolution in Hungary."
+        },
+        {
+          "id": "p3",
+          "text": "The oldest German Institute of Technology is the Braunschweig University of Technology (founded in 1745 as \"Collegium Carolinum\")."
+        },
+        {
+          "id": "p4",
+          "text": "Another exception is the École Polytechnique, which has educated French élites since its foundation in 1794."
+        },
+        {
+          "id": "p5",
+          "text": "In some cases, polytechnics or institutes of technology are engineering schools or technical colleges."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p2",
+          "p3",
+          "p1",
+          "p4",
+          "p5"
+        ],
+        "b": [
+          "p2",
+          "p3",
+          "p1",
+          "p5",
+          "p4"
+        ]
+      }
+    },
+    {
+      "id": "c011701687db8",
+      "question": "How does electron transit occur in bacteria?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "Many important biochemical reactions, such as energy generation, use concentration gradients across membranes."
+        },
+        {
+          "id": "p2",
+          "text": "The general lack of internal membranes in bacteria means reactions such as electron transport occur across the cell membrane between the cytoplasm and the periplasmic space."
+        },
+        {
+          "id": "p3",
+          "text": "However, in many photosynthetic bacteria the plasma membrane is highly folded and fills most of the cell with layers of light-gathering membrane."
+        },
+        {
+          "id": "p4",
+          "text": "These light-gathering complexes may even form lipid-enclosed structures called chlorosomes in green sulfur bacteria."
+        },
+        {
+          "id": "p5",
+          "text": "Other proteins import nutrients across the cell membrane, or expel undesired molecules from the cytoplasm."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p2",
+          "p1",
+          "p4",
+          "p3",
+          "p5"
+        ],
+        "b": [
+          "p2",
+          "p4",
+          "p3",
+          "p1",
+          "p5"
+        ]
+      }
+    },
+    {
+      "id": "c011eabbc67f1",
+      "question": "How does lucha libre's tag team matches differ?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "Although professional wrestling in Mexico (lucha libre) also has stories and characters, they are less emphasized."
+        },
+        {
+          "id": "p2",
+          "text": "Wrestlers in Mexico are traditionally more agile and perform more aerial maneuvers than professional wrestlers in the U.S. who, more often, rely on power moves and strikes to subdue their opponents."
+        },
+        {
+          "id": "p3",
+          "text": "The difference in styles is due to the independent evolution of the sport in Mexico beginning in the 1930s and the fact that wrestlers in the cruiserweight division (peso semicompleto) are often the most popular wrestlers in Mexican lucha libre."
+        },
+        {
+          "id": "p4",
+          "text": "Wrestlers often execute high flying moves characteristic of lucha libre by utilizing the wrestling ring's ropes to catapult themselves towards their opponents, using intricate combinations in rapid-fire succession, and applying complex submission holds."
+        },
+        {
+          "id": "p5",
+          "text": "Lucha libre is also known for its tag team wrestling matches, in which the teams are often made up of three members, instead of two as is common in the U.S."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p4",
+          "p5",
+          "p3",
+          "p1",
+          "p2"
+        ],
+        "b": [
+          "p5",
+          "p4",
+          "p1",
+          "p3",
+          "p2"
+        ]
+      }
+    },
+    {
+      "id": "c015d8bb19930",
+      "question": "As a tree grows bigger, if the sapwood layer doesn't increase in volume, what will it become?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "No definite relation exists between the annual rings of growth and the amount of sapwood."
+        },
+        {
+          "id": "p2",
+          "text": "Within the same species the cross-sectional area of the sapwood is very roughly proportional to the size of the crown of the tree."
+        },
+        {
+          "id": "p3",
+          "text": "If the rings are narrow, more of them are required than where they are wide."
+        },
+        {
+          "id": "p4",
+          "text": "As the tree gets larger, the sapwood must necessarily become thinner or increase materially in volume."
+        },
+        {
+          "id": "p5",
+          "text": "Sapwood is thicker in the upper portion of the trunk of a tree than near the base, because the age and the diameter of the upper sections are less."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p3",
+          "p4",
+          "p2",
+          "p1",
+          "p5"
+        ],
+        "b": [
+          "p4",
+          "p3",
+          "p2",
+          "p5",
+          "p1"
+        ]
+      }
+    },
+    {
+      "id": "c022fe18b4fd7",
+      "question": "What year did Feynman lose his Nobel Prize?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "Richard Phillips Feynman (/ˈfaɪnmən/; May 11, 1918 – February 15, 1988) was an American theoretical physicist known for his work in the path integral formulation of quantum mechanics, the theory of quantum electrodynamics, and the physics of the superfluidity of supercooled liquid helium, as well as in particle physics for which he proposed the parton model."
+        },
+        {
+          "id": "p2",
+          "text": "For his contributions to the development of quantum electrodynamics, Feynman, jointly with Julian Schwinger and Sin-Itiro Tomonaga, received the Nobel Prize in Physics in 1965."
+        },
+        {
+          "id": "p3",
+          "text": "He developed a widely used pictorial representation scheme for the mathematical expressions governing the behavior of subatomic particles, which later became known as Feynman diagrams."
+        },
+        {
+          "id": "p4",
+          "text": "During his lifetime, Feynman became one of the best-known scientists in the world."
+        },
+        {
+          "id": "p5",
+          "text": "In a 1999 poll of 130 leading physicists worldwide by the British journal Physics World he was ranked as one of the ten greatest physicists of all time."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p2",
+          "p1",
+          "p4",
+          "p3",
+          "p5"
+        ],
+        "b": [
+          "p2",
+          "p4",
+          "p1",
+          "p3",
+          "p5"
+        ]
+      }
+    },
+    {
+      "id": "c02d480ade457",
+      "question": "How many Egyptian soldiers died during the fighting?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "Despite the commanded withdrawal of Egyptian troops, about 2,000 Egyptian soldiers were killed during engagement with Israeli forces, and some 5,000 Egyptian soldiers were captured by the Israeli Army."
+        },
+        {
+          "id": "p2",
+          "text": "Amer and Salah Salem proposed requesting a ceasefire, with Salem further recommending that Nasser surrender himself to British forces."
+        },
+        {
+          "id": "p3",
+          "text": "Nasser berated Amer and Salem, and vowed, \"Nobody is going to surrender.\" Nasser assumed military command."
+        },
+        {
+          "id": "p4",
+          "text": "Despite the relative ease in which Sinai was occupied, Nasser's prestige at home and among Arabs was undamaged."
+        },
+        {
+          "id": "p5",
+          "text": "To counterbalance the Egyptian Army's dismal performance, Nasser authorized the distribution of about 400,000 rifles to civilian volunteers and hundreds of militias were formed throughout Egypt, many led by Nasser's political opponents."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p1",
+          "p3",
+          "p2",
+          "p5",
+          "p4"
+        ],
+        "b": [
+          "p1",
+          "p5",
+          "p2",
+          "p3",
+          "p4"
+        ]
+      }
+    },
+    {
+      "id": "c04bc63a2f4cf",
+      "question": "Because Mohammed was \"ummi,\" what would he have known about that lent credence to his prophethood?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "The Quran describes Muhammad as \"ummi\", which is traditionally interpreted as \"illiterate,\" but the meaning is rather more complex."
+        },
+        {
+          "id": "p2",
+          "text": "Medieval commentators such as Al-Tabari maintained that the term induced two meanings: first, the inability to read or write in general; second, the inexperience or ignorance of the previous books or scriptures (but they gave priority to the first meaning)."
+        },
+        {
+          "id": "p3",
+          "text": "Muhammad's illiteracy was taken as a sign of the genuineness of his prophethood."
+        },
+        {
+          "id": "p4",
+          "text": "For example, according to Fakhr al-Din al-Razi, if Muhammad had mastered writing and reading he possibly would have been suspected of having studied the books of the ancestors."
+        },
+        {
+          "id": "p5",
+          "text": "Some scholars such as Watt prefer the second meaning of \"ummi\" - they take it to indicate unfamiliarity with earlier sacred texts."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p3",
+          "p4",
+          "p1",
+          "p2",
+          "p5"
+        ],
+        "b": [
+          "p3",
+          "p4",
+          "p1",
+          "p5",
+          "p2"
+        ]
+      }
+    },
+    {
+      "id": "c04eb4a2ca40e",
+      "question": "What appears white to the human eye when it is emitted?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "The spectrum emitted by a blackbody radiator at temperatures of incandescent bulbs does not match the sensitivity characteristics of the human eye; the light emitted does not appear white, and most is not in the range of wavelengths at which the eye is most sensitive."
+        },
+        {
+          "id": "p2",
+          "text": "Tungsten filaments radiate mostly infrared radiation at temperatures where they remain solid – below 3,695 K (3,422 °C; 6,191 °F)."
+        },
+        {
+          "id": "p3",
+          "text": "Donald L. Klipstein explains it this way: \"An ideal thermal radiator produces visible light most efficiently at temperatures around 6,300 °C (6,600 K; 11,400 °F)."
+        },
+        {
+          "id": "p4",
+          "text": "Even at this high temperature, a lot of the radiation is either infrared or ultraviolet, and the theoretical luminous efficacy (LER) is 95 lumens per watt.\" No known material can be used as a filament at this ideal temperature, which is hotter than the sun's surface."
+        },
+        {
+          "id": "p5",
+          "text": "An upper limit for incandescent lamp luminous efficacy (LER) is around 52 lumens per watt, the theoretical value emitted by tungsten at its melting point."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5"
+        ],
+        "b": [
+          "p1",
+          "p5",
+          "p2",
+          "p3",
+          "p4"
+        ]
+      }
+    },
+    {
+      "id": "c04f4fce1e9c1",
+      "question": "Single-layer printed circuit boards have trace layers where?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "Multi-layer printed circuit boards have trace layers inside the board."
+        },
+        {
+          "id": "p2",
+          "text": "This is achieved by laminating a stack of materials in a press by applying pressure and heat for a period of time."
+        },
+        {
+          "id": "p3",
+          "text": "This results in an inseparable one piece product."
+        },
+        {
+          "id": "p4",
+          "text": "For example, a four-layer PCB can be fabricated by starting from a two-sided copper-clad laminate, etch the circuitry on both sides, then laminate to the top and bottom pre-preg and copper foil."
+        },
+        {
+          "id": "p5",
+          "text": "It is then drilled, plated, and etched again to get traces on top and bottom layers."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p1",
+          "p4",
+          "p2",
+          "p3",
+          "p5"
+        ],
+        "b": [
+          "p1",
+          "p5",
+          "p4",
+          "p2",
+          "p3"
+        ]
+      }
+    },
+    {
+      "id": "c058403f20cee",
+      "question": "What was the name of Juan Rodriguez Cabrillo's car?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "The first European to visit the region was Portuguese-born explorer Juan Rodríguez Cabrillo sailing under the flag of Castile."
+        },
+        {
+          "id": "p2",
+          "text": "Sailing his flagship San Salvador from Navidad, New Spain, Cabrillo claimed the bay for the Spanish Empire in 1542, and named the site 'San Miguel'."
+        },
+        {
+          "id": "p3",
+          "text": "In November 1602, Sebastián Vizcaíno was sent to map the California coast."
+        },
+        {
+          "id": "p4",
+          "text": "Arriving on his flagship San Diego, Vizcaíno surveyed the harbor and what are now Mission Bay and Point Loma and named the area for the Catholic Saint Didacus, a Spaniard more commonly known as San Diego de Alcalá."
+        },
+        {
+          "id": "p5",
+          "text": "On November 12, 1602, the first Christian religious service of record in Alta California was conducted by Friar Antonio de la Ascensión, a member of Vizcaíno's expedition, to celebrate the feast day of San Diego."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5"
+        ],
+        "b": [
+          "p1",
+          "p5",
+          "p2",
+          "p3",
+          "p4"
+        ]
+      }
+    },
+    {
+      "id": "c06a4d9f79c10",
+      "question": "What was the Portuguese population in 2011?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "The Statistics Portugal (Portuguese: INE - Instituto Nacional de Estatística) estimates that, according to the 2011 census, the population was 10,562,178 (of which 52% was female, 48% was male)."
+        },
+        {
+          "id": "p2",
+          "text": "This population has been relatively homogeneous for most of its history: a single religion (Catholicism) and a single language have contributed to this ethnic and national unity, namely after the expulsion of the Moors and Jews."
+        },
+        {
+          "id": "p3",
+          "text": "A considerable number of Moors and Jews, nevertheless, stayed in Portugal, under the condition that they converted to Catholicism, and afterwards they were known as Mouriscos (former Muslims) and Cristãos Novos (New Christians or former Jews) some of whom may have continued to observe rabbinic Judaism in secret, as in the case of the secret Jews of Belmonte, who now observe the Jewish faith openly."
+        },
+        {
+          "id": "p4",
+          "text": "After 1772 the distinction between Old and New Christians was abolished by decree."
+        },
+        {
+          "id": "p5",
+          "text": "Some famous Portuguese New Christians were the mathematician Pedro Nunes and the physician and naturalist Garcia de Orta."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p1",
+          "p2",
+          "p4",
+          "p3",
+          "p5"
+        ],
+        "b": [
+          "p1",
+          "p4",
+          "p5",
+          "p2",
+          "p3"
+        ]
+      }
+    },
+    {
+      "id": "c0716194d2b63",
+      "question": "When did Denis Sassou Nguesso survive a coup?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "Marien Ngouabi, who had participated in the coup, assumed the presidency on December 31, 1968."
+        },
+        {
+          "id": "p2",
+          "text": "One year later, President Ngouabi proclaimed Congo Africa's first \"people's republic\", the People's Republic of the Congo, and announced the decision of the National Revolutionary Movement to change its name to the Congolese Labour Party (PCT)."
+        },
+        {
+          "id": "p3",
+          "text": "Ngouabi survived an attempted coup in 1972 but was assassinated on March 16, 1977."
+        },
+        {
+          "id": "p4",
+          "text": "An 11-member Military Committee of the Party (CMP) was then named to head an interim government with Joachim Yhombi-Opango to serve as President of the Republic."
+        },
+        {
+          "id": "p5",
+          "text": "Two years later, Yhombi-Opango was forced from power and Denis Sassou Nguesso become the new president."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p1",
+          "p2",
+          "p3",
+          "p5",
+          "p4"
+        ],
+        "b": [
+          "p5",
+          "p1",
+          "p3",
+          "p2",
+          "p4"
+        ]
+      }
+    },
+    {
+      "id": "c0787537014e5",
+      "question": "Why didn't the companies circumvent the authentication system?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "Several companies, refusing to pay the licensing fee or having been rejected by Nintendo, found ways to circumvent the console's authentication system."
+        },
+        {
+          "id": "p2",
+          "text": "Most of these companies created circuits that used a voltage spike to temporarily disable the 10NES chip in the NES."
+        },
+        {
+          "id": "p3",
+          "text": "A few unlicensed games released in Europe and Australia came in the form of a dongle that would be connected to a licensed game, in order to use the licensed game's 10NES chip for authentication."
+        },
+        {
+          "id": "p4",
+          "text": "In order to combat unlicensed games, Nintendo of America threatened retailers who sold them with losing their supply of licensed titles."
+        },
+        {
+          "id": "p5",
+          "text": "In addition, multiple revisions were made to the NES PCBs to prevent these games from working."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5"
+        ],
+        "b": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5"
+        ]
+      }
+    },
+    {
+      "id": "c0815f59be423",
+      "question": "How many AA Sections were defending Britain by December 1916?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "German air attacks on the British Isles increased in 1915 and the AA efforts were deemed somewhat ineffective, so a Royal Navy gunnery expert, Admiral Sir Percy Scott, was appointed to make improvements, particularly an integrated AA defence for London."
+        },
+        {
+          "id": "p2",
+          "text": "The air defences were expanded with more RNVR AA guns, 75 mm and 3-inch, the pom-poms being ineffective."
+        },
+        {
+          "id": "p3",
+          "text": "The naval 3-inch was also adopted by the army, the QF 3 inch 20 cwt (76 mm), a new field mounting was introduced in 1916."
+        },
+        {
+          "id": "p4",
+          "text": "Since most attacks were at night, searchlights were soon used, and acoustic methods of detection and locating were developed."
+        },
+        {
+          "id": "p5",
+          "text": "By December 1916 there were 183 AA Sections defending Britain (most with the 3-inch), 74 with the BEF in France and 10 in the Middle East."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p2",
+          "p5",
+          "p1",
+          "p3",
+          "p4"
+        ],
+        "b": [
+          "p5",
+          "p2",
+          "p1",
+          "p3",
+          "p4"
+        ]
+      }
+    },
+    {
+      "id": "c0d50f4d53a0d",
+      "question": "How high has the principal of the Permanent Fund grown?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "The Alaska Constitution was written so as to discourage dedicating state funds for a particular purpose."
+        },
+        {
+          "id": "p2",
+          "text": "The Permanent Fund has become the rare exception to this, mostly due to the political climate of distrust existing during the time of its creation."
+        },
+        {
+          "id": "p3",
+          "text": "From its initial principal of $734,000, the fund has grown to $50 billion as a result of oil royalties and capital investment programs."
+        },
+        {
+          "id": "p4",
+          "text": "Most if not all the principal is invested conservatively outside Alaska."
+        },
+        {
+          "id": "p5",
+          "text": "This has led to frequent calls by Alaskan politicians for the Fund to make investments within Alaska, though such a stance has never gained momentum."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p3",
+          "p2",
+          "p4",
+          "p1",
+          "p5"
+        ],
+        "b": [
+          "p3",
+          "p2",
+          "p5",
+          "p4",
+          "p1"
+        ]
+      }
+    },
+    {
+      "id": "c0e9d762810c3",
+      "question": "On what tv channel was the 16 September 1937 Arsenal exhibition game shown?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "Arsenal have appeared in a number of media \"firsts\"."
+        },
+        {
+          "id": "p2",
+          "text": "On 22 January 1927, their match at Highbury against Sheffield United was the first English League match to be broadcast live on radio."
+        },
+        {
+          "id": "p3",
+          "text": "A decade later, on 16 September 1937, an exhibition match between Arsenal's first team and the reserves was the first football match in the world to be televised live."
+        },
+        {
+          "id": "p4",
+          "text": "Arsenal also featured in the first edition of the BBC's Match of the Day, which screened highlights of their match against Liverpool at Anfield on 22 August 1964."
+        },
+        {
+          "id": "p5",
+          "text": "BSkyB's coverage of Arsenal's January 2010 match against Manchester United was the first live public broadcast of a sports event on 3D television."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p3",
+          "p2",
+          "p1",
+          "p4",
+          "p5"
+        ],
+        "b": [
+          "p3",
+          "p5",
+          "p2",
+          "p1",
+          "p4"
+        ]
+      }
+    },
+    {
+      "id": "c1068c326e36c",
+      "question": "Where do VHS tapes store their information?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "LaserDiscs potentially had a much longer lifespan than videocassettes."
+        },
+        {
+          "id": "p2",
+          "text": "Because the discs were read optically instead of magnetically, no physical contact needs to be made between the player and the disc, except for the player's clamp that holds the disc at its center as it is spun and read."
+        },
+        {
+          "id": "p3",
+          "text": "As a result, playback would not wear the information-bearing part of the discs, and properly manufactured LDs would theoretically last beyond one's lifetime."
+        },
+        {
+          "id": "p4",
+          "text": "By contrast, a VHS tape held all of its picture and sound information on the tape in a magnetic coating which is in contact with the spinning heads on the head drum, causing progressive wear with each use (though later in VHS's lifespan, engineering improvements allowed tapes to be made and played back without contact)."
+        },
+        {
+          "id": "p5",
+          "text": "Also, the tape was thin and delicate, and it was easy for a player mechanism, especially on a low quality or malfunctioning model, to mishandle the tape and damage it by creasing it, frilling (stretching) its edges, or even breaking it."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p3",
+          "p4",
+          "p2",
+          "p1",
+          "p5"
+        ],
+        "b": [
+          "p4",
+          "p3",
+          "p1",
+          "p2",
+          "p5"
+        ]
+      }
+    },
+    {
+      "id": "c10aee0a993b9",
+      "question": "Which idea is the controversy of non-affirmative action primarily based upon?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "The controversy surrounding affirmative action's effectiveness is based on the idea of class inequality."
+        },
+        {
+          "id": "p2",
+          "text": "Opponents of racial affirmative action argue that the program actually benefits middle- and upper-class African Americans and Hispanic Americans at the expense of lower-class European Americans and Asian Americans."
+        },
+        {
+          "id": "p3",
+          "text": "This argument supports the idea of class-based affirmative action."
+        },
+        {
+          "id": "p4",
+          "text": "America's poor is disproportionately made up of people of color, so class-based affirmative action would disproportionately help people of color."
+        },
+        {
+          "id": "p5",
+          "text": "This would eliminate the need for race-based affirmative action as well as reducing any disproportionate benefits for middle- and upper-class people of color."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p1",
+          "p3",
+          "p4",
+          "p2",
+          "p5"
+        ],
+        "b": [
+          "p1",
+          "p3",
+          "p5",
+          "p4",
+          "p2"
+        ]
+      }
+    },
+    {
+      "id": "c16e796bf3599",
+      "question": "Besides massive hotels, what else was appearing all over Atlantic City during this period?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "By 1878, because of the growing popularity of the city, one railroad line could no longer keep up with demand."
+        },
+        {
+          "id": "p2",
+          "text": "Soon, the Philadelphia and Atlantic City Railway was also constructed to transport tourists to Atlantic City."
+        },
+        {
+          "id": "p3",
+          "text": "At this point massive hotels like The United States and Surf House, as well as smaller rooming houses, had sprung up all over town."
+        },
+        {
+          "id": "p4",
+          "text": "The United States Hotel took up a full city block between Atlantic, Pacific, Delaware, and Maryland Avenues."
+        },
+        {
+          "id": "p5",
+          "text": "These hotels were not only impressive in size, but featured the most updated amenities, and were considered quite luxurious for their time."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p3",
+          "p2",
+          "p4",
+          "p1",
+          "p5"
+        ],
+        "b": [
+          "p3",
+          "p2",
+          "p4",
+          "p5",
+          "p1"
+        ]
+      }
+    },
+    {
+      "id": "c19366dc0ca6e",
+      "question": "In what year did the European Parliament adopt a resolution to remove \"race\" from all official texts?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "The European Union uses the terms racial origin and ethnic origin synonymously in its documents and according to it \"the use of the term 'racial origin' in this directive does not imply an acceptance of such [racial] theories\".[full citation needed] Haney López warns that using \"race\" as a category within the law tends to legitimize its existence in the popular imagination."
+        },
+        {
+          "id": "p2",
+          "text": "In the diverse geographic context of Europe, ethnicity and ethnic origin are arguably more resonant and are less encumbered by the ideological baggage associated with \"race\"."
+        },
+        {
+          "id": "p3",
+          "text": "In European context, historical resonance of \"race\" underscores its problematic nature."
+        },
+        {
+          "id": "p4",
+          "text": "In some states, it is strongly associated with laws promulgated by the Nazi and Fascist governments in Europe during the 1930s and 1940s."
+        },
+        {
+          "id": "p5",
+          "text": "Indeed, in 1996, the European Parliament adopted a resolution stating that \"the term should therefore be avoided in all official texts\"."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p5",
+          "p3",
+          "p1",
+          "p2",
+          "p4"
+        ],
+        "b": [
+          "p5",
+          "p3",
+          "p1",
+          "p2",
+          "p4"
+        ]
+      }
+    },
+    {
+      "id": "c19b6272920b7",
+      "question": "What does Punjab mean?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "Punjab (Urdu, Punjabi: پنجاب, panj-āb, \"five waters\":  listen (help·info)), also spelled Panjab, is the most populous of the four provinces of Pakistan."
+        },
+        {
+          "id": "p2",
+          "text": "It has an area of 205,344 square kilometres (79,284 square miles) and a population of 91.379.615 in 2011, approximately 56% of the country's total population."
+        },
+        {
+          "id": "p3",
+          "text": "Its provincial capital and largest city is Lahore."
+        },
+        {
+          "id": "p4",
+          "text": "Punjab is bordered by the Indian states of Jammu and Kashmir to the northeast and Punjab and Rajasthan to the east."
+        },
+        {
+          "id": "p5",
+          "text": "In Pakistan it is bordered by Sindh to the south, Balochistān and Khyber Pakhtunkhwa to the west, and Islamabad and Azad Kashmir to the north."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p1",
+          "p2",
+          "p4",
+          "p3",
+          "p5"
+        ],
+        "b": [
+          "p4",
+          "p1",
+          "p2",
+          "p3",
+          "p5"
+        ]
+      }
+    },
+    {
+      "id": "c2b147a67c74d",
+      "question": "What do they sometimes refer to Ann Arbor as because of the city's conservative political leanings?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "A person from Ann Arbor is called an \"Ann Arborite\", and many long-time residents call themselves \"townies\"."
+        },
+        {
+          "id": "p2",
+          "text": "The city itself is often called \"A²\" (\"A-squared\") or \"A2\" (\"A two\") or \"AA\", \"The Deuce\" (mainly by Chicagoans), and \"Tree Town\"."
+        },
+        {
+          "id": "p3",
+          "text": "With tongue-in-cheek reference to the city's liberal political leanings, some occasionally refer to Ann Arbor as \"The People's Republic of Ann Arbor\" or \"25 square miles surrounded by reality\", the latter phrase being adapted from Wisconsin Governor Lee Dreyfus's description of Madison, Wisconsin."
+        },
+        {
+          "id": "p4",
+          "text": "In A Prairie Home Companion broadcast from Ann Arbor, Garrison Keillor described Ann Arbor as \"a city where people discuss socialism, but only in the fanciest restaurants.\" Ann Arbor sometimes appears on citation indexes as an author, instead of a location, often with the academic degree MI, a misunderstanding of the abbreviation for Michigan."
+        },
+        {
+          "id": "p5",
+          "text": "Ann Arbor has become increasingly gentrified in recent years."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p3",
+          "p4",
+          "p1",
+          "p2",
+          "p5"
+        ],
+        "b": [
+          "p3",
+          "p4",
+          "p1",
+          "p5",
+          "p2"
+        ]
+      }
+    },
+    {
+      "id": "c3212bfe289cf",
+      "question": "What is de Courtenay considered to have founded?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "An influential school of phonology in the interwar period was the Prague school."
+        },
+        {
+          "id": "p2",
+          "text": "One of its leading members was Prince Nikolai Trubetzkoy, whose Grundzüge der Phonologie (Principles of Phonology), published posthumously in 1939, is among the most important works in the field from this period."
+        },
+        {
+          "id": "p3",
+          "text": "Directly influenced by Baudouin de Courtenay, Trubetzkoy is considered the founder of morphophonology, although this concept had also been recognized by de Courtenay."
+        },
+        {
+          "id": "p4",
+          "text": "Trubetzkoy also developed the concept of the archiphoneme."
+        },
+        {
+          "id": "p5",
+          "text": "Another important figure in the Prague school was Roman Jakobson, who was one of the most prominent linguists of the 20th century."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p3",
+          "p1",
+          "p2",
+          "p4",
+          "p5"
+        ],
+        "b": [
+          "p3",
+          "p1",
+          "p2",
+          "p4",
+          "p5"
+        ]
+      }
+    },
+    {
+      "id": "c519104129d7f",
+      "question": "What law disables parents full control over their child's education?",
+      "passages": [
+        {
+          "id": "p1",
+          "text": "Since the 1988 Education Reform Act, parents have a right to choose which school their child should go to or whether to not send them to school at all and to home educate them instead."
+        },
+        {
+          "id": "p2",
+          "text": "The concept of \"school choice\" introduces the idea of competition between state schools, a fundamental change to the original \"neighbourhood comprehensive\" model, and is partly intended as a means by which schools that are perceived to be inferior are forced either to improve or, if hardly anyone wants to go there, to close down."
+        },
+        {
+          "id": "p3",
+          "text": "Government policy is currently promoting 'specialisation' whereby parents choose a secondary school appropriate for their child's interests and skills."
+        },
+        {
+          "id": "p4",
+          "text": "Most initiatives focus on parental choice and information, implementing a pseudo-market incentive to encourage better schools."
+        },
+        {
+          "id": "p5",
+          "text": "This logic has underpinned the controversial league tables of school performance."
+        }
+      ],
+      "orders": {
+        "a": [
+          "p3",
+          "p1",
+          "p2",
+          "p4",
+          "p5"
+        ],
+        "b": [
+          "p3",
+          "p1",
+          "p2",
+          "p4",
+          "p5"
+        ]
+      }
+    }
+  ]
+}
