@@ -1,5 +1,6 @@
 """Verify a deployed evidence-review journey using only synthetic input."""
 import argparse
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -38,7 +39,8 @@ def app_frame(page):
     raise BrowserTimeout("Application heading did not appear")
 
 
-def journey(browser, url, expected_revision):
+def journey(browser, url, expected_revision, output):
+    started = time.monotonic()
     context = browser.new_context(accept_downloads=True)
     try:
         page = context.new_page()
@@ -69,6 +71,26 @@ def journey(browser, url, expected_revision):
         if download.failure() or download.suggested_filename != "navikrtam-review.json":
             raise ValueError("Review download failed or filename changed")
         verify_export(json.loads(Path(download.path()).read_bytes()))
+        if output:
+            # These process counters contain aggregate labels only. Keep user
+            # input, passage content and the review download out of CI artifacts.
+            with page.expect_download() as metrics_event:
+                app.get_by_text("Download Prometheus metrics", exact=True).click()
+            metrics = metrics_event.value
+            if metrics.failure():
+                raise ValueError("Metrics download failed")
+            snapshot = Path(metrics.path()).read_text()
+            for metric in ("navikrtam_rank_requests_total", "navikrtam_rank_success_duration_seconds_count"):
+                if not any(line.startswith(metric) for line in snapshot.splitlines()):
+                    raise ValueError("Required service metric missing")
+            output.mkdir(parents=True, exist_ok=True)
+            (output / "process.prom").write_text(snapshot)
+            (output / "probe.json").write_text(json.dumps({
+                "checked_at_utc": datetime.now(timezone.utc).isoformat(),
+                "source_revision": expected_revision,
+                "duration_seconds": round(time.monotonic() - started, 3),
+                "result": "passed",
+            }, indent=2) + "\n")
         print("PASS: submitted article, ranked two passages, reviewed source 1 and validated downloaded JSON")
     finally:
         context.close()
@@ -78,6 +100,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", default=APP_URL)
     parser.add_argument("--expected-revision")
+    parser.add_argument("--output", type=Path, help="Directory for aggregate metrics and probe metadata")
     parser.add_argument("--browser-path", help="Optional system Chromium for local verification")
     parser.add_argument("--rollout-wait", type=int, default=0, help="Seconds to retry a pending deployment")
     args = parser.parse_args()
@@ -89,7 +112,7 @@ def main():
         try:
             while True:
                 try:
-                    journey(browser, args.url, args.expected_revision)
+                    journey(browser, args.url, args.expected_revision, args.output)
                     return
                 except (RevisionPending, BrowserTimeout):
                     if time.monotonic() >= deadline:

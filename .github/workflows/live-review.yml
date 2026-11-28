@@ -37,7 +37,14 @@ jobs:
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8501/_stcore/health
-          python tools/probe_review.py --browser-path /usr/bin/google-chrome --url http://127.0.0.1:8501 --expected-revision "$GITHUB_SHA"
+          python tools/probe_review.py --browser-path /usr/bin/google-chrome --url http://127.0.0.1:8501 --expected-revision "$GITHUB_SHA" --output "$RUNNER_TEMP/probe-evidence"
       - name: Verify deployed revision, article ranking and review download
         if: github.event_name != 'pull_request'
-        run: python tools/probe_review.py --browser-path /usr/bin/google-chrome --expected-revision "$GITHUB_SHA" --rollout-wait 360
+        run: python tools/probe_review.py --browser-path /usr/bin/google-chrome --expected-revision "$GITHUB_SHA" --output "$RUNNER_TEMP/probe-evidence" --rollout-wait 360
+      - name: Retain aggregate metrics and successful probe evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: review-probe-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/probe-evidence/
+          if-no-files-found: error
+          retention-days: 35
