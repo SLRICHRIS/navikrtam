@@ -63,8 +63,20 @@ def journey(browser, url, expected_revision, output):
         app.get_by_role("textbox", name="Article passages, separated by blank lines").fill("\n\n".join(PASSAGES))
         app.get_by_role("button", name="Retrieve and rank", exact=True).click()
         reviewer = app.get_by_role("combobox", name="Which source supports the answer?")
-        reviewer.click()
-        app.get_by_role("option", name="Source 1", exact=True).click()
+        # Streamlit can replace a combobox during its final render pass. Wait
+        # for the last result section before opening the menu, then reopen it
+        # if that render dismissed the first click.
+        app.get_by_text("Experimental model decision", exact=True).wait_for()
+        option = app.get_by_role("option", name="Source 1", exact=True)
+        for attempt in range(3):
+            if reviewer.get_attribute("aria-expanded") != "true":
+                reviewer.click()
+            try:
+                option.click(timeout=4000)
+                break
+            except BrowserTimeout:
+                if attempt == 2:
+                    raise
         with page.expect_download() as event:
             app.get_by_text("Download reviewed evidence", exact=True).click()
         download = event.value
