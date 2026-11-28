@@ -1,6 +1,7 @@
 """Rank source-ordered passages from one English article before five-slot inference."""
 from collections import Counter
 from functools import lru_cache
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -40,7 +41,10 @@ def pool_features(question, passages):
 
 @lru_cache(maxsize=1)
 def trees():
-    return json.loads(Path(__file__).with_name("pool_trees.json").read_text())
+    raw = Path(__file__).with_name("pool_trees.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "331f6b8276c77738131d7ce7cbf5fac1b9eb8a21c71f93f945636d49b124de16":
+        raise ValueError("Article retriever weights failed integrity verification")
+    return json.loads(raw)
 
 def learned_scores(features, forest):
     scores = np.zeros(len(features))
