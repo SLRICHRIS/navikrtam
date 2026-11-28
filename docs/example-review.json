@@ -1,0 +1,51 @@
+{
+  "question": "Which cabinet holds the blue lantern lens?",
+  "model_id": "navikrtam-1m-v0.1.2",
+  "review_order": [
+    "2",
+    "1",
+    "3"
+  ],
+  "passages": [
+    {
+      "id": "2",
+      "title": "Harbor Museum inventory · synthetic example",
+      "text": "The blue lantern lens is stored in cabinet C-14. The registrar verified its label during the spring inventory."
+    },
+    {
+      "id": "1",
+      "title": "Harbor Museum inventory · synthetic example",
+      "text": "The printed harbor map is stored in drawer M-2. A working copy is available in the reading room."
+    },
+    {
+      "id": "3",
+      "title": "Harbor Museum inventory · synthetic example",
+      "text": "The north gallery opens at ten on weekdays. Guided tours start at the information desk."
+    }
+  ],
+  "reviewer_decision": "source_selected",
+  "reviewer_source_id": "2",
+  "model_prediction": {
+    "model_id": "navikrtam-1m-v0.1.2",
+    "model_name": "navīkṛtam",
+    "decision": "abstain",
+    "selected_id": null,
+    "threshold": 0.93,
+    "confidence": 0.019677701653749557,
+    "null_probability": 0.9748346209526062,
+    "candidates": [
+      {
+        "id": "2",
+        "probability": 0.019567549228668213
+      },
+      {
+        "id": "1",
+        "probability": 0.005582556128501892
+      },
+      {
+        "id": "3",
+        "probability": 1.5214209270197898e-05
+      }
+    ]
+  }
+}
