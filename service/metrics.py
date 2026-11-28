@@ -5,6 +5,8 @@ from time import perf_counter
 
 
 class RankMetrics:
+    # Increment when the cached collector state or summary contract changes.
+    schema_version = 2
     # Seconds, including request-body handling, validation and model inference.
     bounds = (0.001, 0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5, 15)
 

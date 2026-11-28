@@ -41,8 +41,13 @@ def get_selector():
 
 
 @st.cache_resource
-def get_metrics():
+def _metrics_for_schema(schema_version):
     return RankMetrics()
+
+
+def get_metrics():
+    # Explicit arguments take part in Streamlit's resource cache key.
+    return _metrics_for_schema(getattr(RankMetrics, "schema_version", 1))
 
 
 def clear_result():
@@ -240,6 +245,38 @@ def show_result():
         st.json(result)
 
 
+def show_metric_counts(metrics, counts):
+    mean = counts["mean_latency_seconds"]
+    rows = [
+        ("Submissions", counts["requests"]), ("Selected", counts["selected"]),
+        ("Abstained", counts["abstained"]),
+        ("Mean latency (all submissions)", "—" if mean is None else f"{mean * 1000:.1f} ms"),
+    ]
+    required = {"client_errors", "service_failures", "eligible", "availability", "success_p95_upper_seconds"}
+    if required.issubset(counts):
+        availability = counts["availability"]
+        p95 = counts["success_p95_upper_seconds"]
+        p95_text = "No successful submissions"
+        if p95 == float("inf"):
+            p95_text = f"> {metrics.bounds[-1]} s"
+        elif p95 is not None:
+            p95_text = f"≤ {p95 * 1000:g} ms"
+        rows.extend([
+            ("Client errors (4xx)", counts["client_errors"]), ("Service failures", counts["service_failures"]),
+            ("Eligible submissions", counts["eligible"]),
+            ("Availability", "No eligible submissions" if availability is None else f"{availability:.2%}"),
+            ("Successful p95 latency (bucket bound)", p95_text),
+        ])
+        st.caption("Availability is completed successful submissions divided by all submissions "
+                   "except client errors. A successful abstention counts as available. "
+                   "The latency bound is the histogram bucket containing the 95th percentile.")
+    else:
+        rows.append(("Errors (all unsuccessful submissions)", counts["errors"]))
+        st.caption("This worker still uses the older metrics format. Availability and successful-request "
+                   "p95 will appear after the updated collector loads.")
+    st.table([{"Measure": label, "Value": str(value)} for label, value in rows])
+
+
 def main():
     st.set_page_config(page_title=f"{MODEL_NAME} · Passage selection", layout="wide")
     if "slots" not in st.session_state:
@@ -267,30 +304,11 @@ def main():
             st.caption(f"Model ID: {MODEL_ID}")
         with st.expander("Process metrics"):
             st.caption(f"Source revision: {source_revision()}")
-            st.caption("Aggregate submissions, errors, decisions and latency since this Streamlit "
-                       "process started. Replicas and the separate HTTP service keep their own counters.")
+            st.caption("Aggregate submissions, errors, decisions and latency since this worker’s "
+                       "current metrics collector started. Replicas and the separate HTTP service keep their own counters.")
             metrics = get_metrics()
             counts = metrics.summary()
-            mean = counts["mean_latency_seconds"]
-            availability = counts["availability"]
-            p95 = counts["success_p95_upper_seconds"]
-            p95_text = "No successful submissions"
-            if p95 == float("inf"):
-                p95_text = f"> {metrics.bounds[-1]} s"
-            elif p95 is not None:
-                p95_text = f"≤ {p95 * 1000:g} ms"
-            st.table([{"Measure": label, "Value": str(value)} for label, value in (
-                ("Submissions", counts["requests"]), ("Client errors (4xx)", counts["client_errors"]),
-                ("Service failures", counts["service_failures"]),
-                ("Eligible submissions", counts["eligible"]),
-                ("Availability", "No eligible submissions" if availability is None else f"{availability:.2%}"),
-                ("Selected", counts["selected"]), ("Abstained", counts["abstained"]),
-                ("Mean latency (all submissions)", "—" if mean is None else f"{mean * 1000:.1f} ms"),
-                ("Successful p95 latency (bucket bound)", p95_text),
-            )])
-            st.caption("Availability is completed successful submissions divided by all submissions "
-                       "except client errors. A successful abstention counts as available. "
-                       "The latency bound is the histogram bucket containing the 95th percentile.")
+            show_metric_counts(metrics, counts)
             exposition = metrics.render()
             st.download_button("Download Prometheus metrics", data=exposition,
                                file_name="navikrtam-streamlit.prom", mime="text/plain")
