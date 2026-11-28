@@ -316,4 +316,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ranking = st.Page(main, title="Rank passages", default=True)
+    study = st.Page("pages/1_Reviewer_study.py", title="Passage review study", url_path="Reviewer_study")
+    selected_page = st.navigation([ranking, study])
+    if selected_page.url_path == ranking.url_path and st.query_params.get("study") == "reviewer":
+        st.switch_page(study)
+    selected_page.run()
