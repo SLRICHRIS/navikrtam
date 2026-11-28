@@ -1,5 +1,7 @@
 """Online passage selection using the release's trained weights."""
 import json
+import logging
+import re
 from pathlib import Path
 from time import perf_counter
 
@@ -9,7 +11,8 @@ from ncm_sd_rag import MODEL_ID, MODEL_NAME, Selector
 from service.metrics import RankMetrics
 from review_ranker import review_order
 from pool_retrieval import retrieve
-import re
+
+LOGGER = logging.getLogger(__name__)
 
 
 EXAMPLES = Path(__file__).resolve().parent / "examples"
@@ -61,6 +64,7 @@ def load_case():
         remove_passage(slot)
     state["slots"] = []
     state["next_slot"] = 0
+    state.pop("pool_issue", None)
     case = state.get("case", WIMBLEDON)
     if case == BLANK:
         state["question"] = ""
@@ -73,11 +77,12 @@ def load_case():
     clear_result()
 
 
-def rank():
+def rank(started=None):
     state = st.session_state
     clear_result()
     metrics = get_metrics()
-    started = perf_counter()
+    if started is None:
+        started = perf_counter()
     status, decision = "500", None
     try:
         selector = get_selector()
@@ -94,7 +99,8 @@ def rank():
         state["response"] = response
         decision = response["decision"]
         status = "200"
-    except Exception:
+    except Exception as exc:
+        LOGGER.error("Passage scoring failed (%s)", type(exc).__name__)
         state["issue"] = "The model could not score this request. Try again or contact the app operator."
     finally:
         metrics.observe(status, decision, perf_counter() - started)
@@ -102,17 +108,33 @@ def rank():
 
 def load_article_pool():
     state = st.session_state
+    started = perf_counter()
+    clear_result()
     question = state["pool_question"].strip()
-    paragraphs = [p.strip() for p in re.split(r"\n\s*\n", state["pool_text"].strip()) if p.strip()]
-    if not question or not 1 <= len(paragraphs) <= 400:
-        state["pool_issue"] = "Enter a question and between 1 and 400 passages separated by blank lines."
+    text = state["pool_text"]
+    title = state["pool_title"]
+    error = None
+    if len(text) > 500000 or len(state["pool_question"]) > 8192 or len(title) > 4096:
+        error = "Article, question or title exceeds its character limit."
+    else:
+        paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text.strip()) if p.strip()]
+        if not question or not 1 <= len(paragraphs) <= 400:
+            error = "Enter a question and between 1 and 400 passages separated by blank lines."
+        elif any(len(p) > 131072 for p in paragraphs):
+            error = "Each passage must be at most 131072 characters."
+    if error:
+        state["pool_issue"] = error
+        get_metrics().observe("422", None, perf_counter() - started)
         return
-    if any(len(p) > 131072 for p in paragraphs):
-        state["pool_issue"] = "Each passage must be at most 131072 characters."
-        return
-    passages = [{"id": str(i), "title": state["pool_title"], "text": p}
+    passages = [{"id": str(i), "title": title, "text": p}
                 for i, p in enumerate(paragraphs, 1)]
-    top = retrieve(question, passages)
+    try:
+        top = retrieve(question, passages)
+    except Exception as exc:
+        LOGGER.error("Article retrieval failed (%s)", type(exc).__name__)
+        state["pool_issue"] = "Article retrieval failed. Your input is available to retry."
+        get_metrics().observe("500", None, perf_counter() - started)
+        return
     for slot in list(state["slots"]):
         remove_passage(slot)
     state["case"] = BLANK
@@ -120,7 +142,7 @@ def load_article_pool():
     for passage in top:
         add_passage(passage)
     state.pop("pool_issue", None)
-    rank()
+    rank(started=started)
 
 
 def show_inputs():
