@@ -4,12 +4,22 @@ import json
 from pathlib import Path
 import time
 import unittest
+from unittest.mock import patch
 
 from streamlit.testing.v1 import AppTest
+from streamlit.runtime.pages_manager import PagesManager
 from research.reviewer_study import design
 
 
 class ReviewerStudyTest(unittest.TestCase):
+    def test_main_routes_to_study_on_a_warm_worker(self):
+        root = Path(__file__).resolve().parents[1]
+        with patch.object(PagesManager, "uses_pages_directory", False):
+            app = AppTest.from_file(str(root / "streamlit_app.py"), default_timeout=20).run()
+            app.switch_page("pages/1_Reviewer_study.py").run()
+            self.assertFalse(app.exception)
+            self.assertEqual([title.value for title in app.title], ["Passage review study"])
+
     def test_counterbalance_across_enrollment_blocks(self):
         cases = json.loads((design.ROOT / "cases.json").read_text())
         key = json.loads((design.ROOT / "key.json").read_text())
