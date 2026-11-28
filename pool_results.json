@@ -1,0 +1,55 @@
+{
+  "archive_sha256": "957002f8d754430db15fffea687a56bee1782380d44cce0948a7f3eb0c63d46e",
+  "splits": {
+    "validation": {
+      "answerable": 95,
+      "1": {
+        "article_order": 15,
+        "lexical": 22,
+        "learned": 39,
+        "gained": 24,
+        "lost": 7,
+        "delta_ci95": [
+          0.07368421052631578,
+          0.2872340425531915
+        ]
+      },
+      "5": {
+        "article_order": 76,
+        "lexical": 63,
+        "learned": 83,
+        "gained": 23,
+        "lost": 3,
+        "delta_ci95": [
+          0.11578947368421053,
+          0.30851063829787234
+        ]
+      }
+    },
+    "test": {
+      "answerable": 88,
+      "1": {
+        "article_order": 9,
+        "lexical": 28,
+        "learned": 36,
+        "gained": 14,
+        "lost": 6,
+        "delta_ci95": [
+          0.0,
+          0.19318181818181818
+        ]
+      },
+      "5": {
+        "article_order": 65,
+        "lexical": 60,
+        "learned": 74,
+        "gained": 16,
+        "lost": 2,
+        "delta_ci95": [
+          0.06818181818181818,
+          0.25
+        ]
+      }
+    }
+  }
+}
