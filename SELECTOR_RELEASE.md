@@ -20,25 +20,25 @@ navīkṛtam is the 1,020,197-parameter NCM + SD-RAG passage selector. It runs o
 
 Open the deployed app, load a real example or enter an English question, and supply up to five passages in retrieval order. Select the ranking action to see the chosen passage or an abstention, along with the probability assigned to each candidate. The model runs on the host. The web browser does not download the weights.
 
-The Community Cloud entry point is `streamlit_app.py` on the repository's `main` branch with Python 3.12. The dependency file is `requirements.txt`. A self-hosted copy can be started from the project directory:
+The Community Cloud deployment uses Python 3.12 and runs the Streamlit entry point on the repository’s main branch. From a Git checkout, start the same entry point locally. [Application source](streamlit_app.py) · [Runtime dependencies](requirements.txt)
 
 ```sh
 python -m pip install -r requirements.txt
 python -m streamlit run streamlit_app.py
 ```
 
-Streamlit provides the interactive interface. The separate FastAPI deployment provides the programmatic HTTP interface and a Prometheus scrape endpoint. Each process reports its own aggregate metrics. The Streamlit app accepts no external URLs and makes no legal determinations.
+The hosted Streamlit application runs the selector in its own process. An operator can export aggregate metrics from its **Process metrics** panel. The v0.1.2 source bundle also includes a separately runnable FastAPI service. [Operations runbook](ops/reliability.md)
 
 ## Python package and a real example
 
-Extract the source archive, open a terminal in the directory with this README and run these commands. A Python environment with NumPy is required. The examples work in PowerShell and in a POSIX shell.
+From the repository root or the extracted v0.1.2 source bundle, install the package and run the bundled example.
 
 ```sh
 python -m pip install .
 python -m ncm_sd_rag --input examples/request.json
 ```
 
-The companion Python wheel can also be installed directly with `python -m pip install ./ncm_sd_rag-0.1.2-py3-none-any.whl` from the directory containing that download. Neither method needs a model-hosting account. The wheel includes inference code and weights. The source bundle additionally contains the service, a training extract with upstream attribution, tests, and reproduction scripts.
+The wheel includes inference code and weights. To build it from this checkout, run `python -m pip wheel --no-deps --wheel-dir dist .` from the repository root. [Package configuration](pyproject.toml)
 
 The example contains a real Natural Questions query and the original retrieved passages. The annotated passage was missing from its shortlist. The response identifies the model with `model_name` set to `navīkṛtam` and `model_id` set to `navikrtam-1m-v0.1.2`. On this request, the model returns `"decision": "abstain"`, `"selected_id": null`, and a null probability of approximately 0.993. [Example and attribution](examples/README.md)
 
@@ -86,11 +86,19 @@ The held-out retriever found the annotated passage for 60 of the 88 answerable q
 
 ## Deploy and reproduce
 
-On one x86-64 host, 567 sequential Python predictions across 189 real held-out requests took 0.95 ms at the median and 1.31 ms at the 95th percentile. This includes text encoding and excludes retrieval, network time and concurrency. The HTTP service was exercised over loopback. Its OCI image has a CI build and startup check; an image build was not run in the release workspace. [Benchmark script](tools/benchmark_inference.py) · [Raw timing measurements](reproduction/results/latency.json)
+On one x86-64 host, 567 sequential Python predictions across 189 held-out requests took 0.95 ms at the median and 1.31 ms at the 95th percentile. Each call included input validation and text encoding. The timer excluded shortlisting, networking and process startup. A separate article benchmark includes retrieval, selection and reranking under concurrent load. [Archived selector timing summary](reproduction/results/latency.json) · [Article load study](research/article_load.md)
 
-The HTTP service loads the model at startup. `POST /v1/rank` accepts the same request as the CLI. Readiness reports the loaded artifact. Follow the service instructions for binding to loopback, concurrency limits, and running behind an authenticated gateway. The public inference interface does not supply a regulatory knowledge base. [Service instructions](service/README.md)
+The separate `navikrtam-1m-0.1.2-streamlit.zip` source bundle contains the following resources. Paths in this table are relative to the extracted bundle root.
 
-The reproduction directory contains the pinned extract, its transformations and source identifiers, the MPI training code, and the evaluation results. The source and weight files are also listed by SHA-256 in `SHA256SUMS`. [Reproduction instructions](reproduction/README.md)
+| Bundle path | Contents |
+|---|---|
+| `service/README.md` | Instructions for running the FastAPI service, including the rank, readiness and metrics endpoints |
+| `tools/benchmark_inference.py` | Script for the sequential selector measurements reported above |
+| `reproduction/README.md` | Steps for preparing data, training the model and reproducing the release evaluation |
+| `reproduction/project/training_data/nq-observed.json.gz` | Pinned Natural Questions extract used in the release studies |
+| `SHA256SUMS` | Integrity manifest for the original source bundle |
+
+The GitHub research index links the evaluation protocols, scripts and result files available in this checkout. The installed-wheel check exercises the packaged selector outside the source tree. [Research index](research/README.md) · [Installed-wheel check](tools/check_installed_wheel.py)
 
 ## License and credit
 

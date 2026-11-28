@@ -1,0 +1,17 @@
+{
+  "scope": "One CPU process, sequential Python predict calls including validation and text encoding. Shortlisting, network and process startup excluded.",
+  "python": "3.12.14",
+  "numpy": "2.3.5",
+  "architecture": "x86_64",
+  "blas_threads": 1,
+  "cases": 189,
+  "warmup": 10,
+  "measured_calls": 567,
+  "weight_load_and_check_ms_one_observation": 8.61772899997959,
+  "latency_ms": {
+    "p50": 0.952861,
+    "p95": 1.3092137999999998,
+    "p99": 1.7164519800000024
+  },
+  "serial_calls_per_second": 1007.9915006156668
+}
