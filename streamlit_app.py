@@ -7,6 +7,7 @@ import streamlit as st
 
 from ncm_sd_rag import MODEL_ID, MODEL_NAME, Selector
 from service.metrics import RankMetrics
+from review_ranker import review_order
 
 
 EXAMPLES = Path(__file__).resolve().parent / "examples"
@@ -84,6 +85,8 @@ def rank():
             status = "422"
             state["issue"] = str(exc)
             return
+        state["review_sources"] = sources
+        state["review_ranking"] = review_order(state["question"], sources)
         state["response"] = response
         decision = response["decision"]
         status = "200"
@@ -126,6 +129,17 @@ def show_result():
     if result is None:
         st.caption("Run the model to see its decision and passage scores.")
         return
+    sources = st.session_state["review_sources"]
+    if sources:
+        st.subheader("Passages for review")
+        order = st.radio("Review order", ["Retriever", "Experimental reranker"], horizontal=True)
+        ranked = sources if order == "Retriever" else st.session_state["review_ranking"]
+        first = ranked[0]
+        st.caption("First passage in the chosen order. Check the text before using it as evidence.")
+        st.text(first["title"] or first["id"])
+        st.text(first["text"])
+        st.table([{"Rank": i, "Source": item["id"]} for i, item in enumerate(ranked, 1)])
+    st.subheader("Neural selector decision")
     selected = result["decision"] == "selected"
     if selected:
         st.success("Source selected")
@@ -158,6 +172,9 @@ def main():
             st.write("On 46 regulatory questions with a retrieved shortlist, the model ranked a cited "
                      "provision first 16 times. Lexical retrieval did so 31 times. At its release "
                      "threshold, the model abstained on all 47 publisher questions.")
+            st.write("Natural Questions, correct first passage among 88 answerable test questions: "
+                     "retriever 28, experimental pairwise reranker 27, neural selector 22 before abstention. "
+                     "On 95 answerable validation questions the reranker scored 27 versus 22 for retrieval.")
             st.caption(f"Model ID: {MODEL_ID}")
         with st.expander("Process metrics"):
             st.caption("Aggregate submissions, errors, decisions and latency since this Streamlit "
