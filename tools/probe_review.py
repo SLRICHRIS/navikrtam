@@ -86,8 +86,11 @@ def journey(browser, url, expected_revision, output):
         if output:
             # These process counters contain aggregate labels only. Keep user
             # input, passage content and the review download out of CI artifacts.
+            metrics_button = app.get_by_text("Download Prometheus metrics", exact=True)
+            if not metrics_button.is_visible():
+                app.get_by_text("Process metrics", exact=True).click()
             with page.expect_download() as metrics_event:
-                app.get_by_text("Download Prometheus metrics", exact=True).click()
+                metrics_button.click()
             metrics = metrics_event.value
             if metrics.failure():
                 raise ValueError("Metrics download failed")
@@ -137,3 +140,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
