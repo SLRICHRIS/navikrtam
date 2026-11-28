@@ -2,6 +2,7 @@
 import json
 import logging
 import re
+import subprocess
 from pathlib import Path
 from time import perf_counter
 
@@ -20,6 +21,18 @@ WIMBLEDON = "Wimbledon singles"
 HIGH_CASTLE = "The Man in the High Castle"
 BLANK = "Start blank"
 EXAMPLE_FILES = {WIMBLEDON: "wimbledon.json", HIGH_CASTLE: "request.json"}
+
+
+@st.cache_resource
+def source_revision():
+    try:
+        revision = subprocess.check_output(
+            ["git", "rev-parse", "--verify", "HEAD"],
+            cwd=EXAMPLES.parent, stderr=subprocess.DEVNULL, timeout=2, text=True,
+        ).strip()
+    except (OSError, subprocess.SubprocessError):
+        return "unavailable"
+    return revision if re.fullmatch(r"[0-9a-f]{40}", revision) else "unavailable"
 
 
 @st.cache_resource
@@ -253,16 +266,31 @@ def main():
                      "Use the shortlist for human review.")
             st.caption(f"Model ID: {MODEL_ID}")
         with st.expander("Process metrics"):
+            st.caption(f"Source revision: {source_revision()}")
             st.caption("Aggregate submissions, errors, decisions and latency since this Streamlit "
                        "process started. Replicas and the separate HTTP service keep their own counters.")
             metrics = get_metrics()
             counts = metrics.summary()
             mean = counts["mean_latency_seconds"]
+            availability = counts["availability"]
+            p95 = counts["success_p95_upper_seconds"]
+            p95_text = "No successful submissions"
+            if p95 == float("inf"):
+                p95_text = f"> {metrics.bounds[-1]} s"
+            elif p95 is not None:
+                p95_text = f"≤ {p95 * 1000:g} ms"
             st.table([{"Measure": label, "Value": str(value)} for label, value in (
-                ("Submissions", counts["requests"]), ("Errors", counts["errors"]),
+                ("Submissions", counts["requests"]), ("Client errors (4xx)", counts["client_errors"]),
+                ("Service failures", counts["service_failures"]),
+                ("Eligible submissions", counts["eligible"]),
+                ("Availability", "No eligible submissions" if availability is None else f"{availability:.2%}"),
                 ("Selected", counts["selected"]), ("Abstained", counts["abstained"]),
-                ("Mean latency", "—" if mean is None else f"{mean * 1000:.1f} ms"),
+                ("Mean latency (all submissions)", "—" if mean is None else f"{mean * 1000:.1f} ms"),
+                ("Successful p95 latency (bucket bound)", p95_text),
             )])
+            st.caption("Availability is completed successful submissions divided by all submissions "
+                       "except client errors. A successful abstention counts as available. "
+                       "The latency bound is the histogram bucket containing the 95th percentile.")
             exposition = metrics.render()
             st.download_button("Download Prometheus metrics", data=exposition,
                                file_name="navikrtam-streamlit.prom", mime="text/plain")
