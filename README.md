@@ -14,7 +14,7 @@ tags:
 
 navīkṛtam helps a reviewer find supporting passages in an English document. Its CPU-based retriever builds a shortlist. A separate 1,020,197-parameter neural selector scores up to five passages and can abstain. The reviewer inspects the source text and records which passage supports the answer, or marks the evidence insufficient.
 
-[Open the Streamlit app](https://navikrtam.streamlit.app/) · [Research index](research/README.md) · [Selector v0.1.2 release details](SELECTOR_RELEASE.md)
+[Open the Streamlit app](https://navikrtam.streamlit.app/) · [Research index](research/README.md) · [Operations runbook](ops/reliability.md) · [Selector v0.1.2 release details](SELECTOR_RELEASE.md)
 
 ## Try it
 
