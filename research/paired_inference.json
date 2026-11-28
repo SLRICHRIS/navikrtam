@@ -1,0 +1,122 @@
+{
+  "BM25 minus frozen at rank 1": {
+    "articles": 48,
+    "effect_pp": 19.6875,
+    "ci95_pp": [
+      16.145833333333336,
+      23.4375
+    ],
+    "wins_losses_ties": [
+      46,
+      0,
+      2
+    ],
+    "signflip_p": 5e-06,
+    "article_sign_p": 2.842170943040401e-14,
+    "leave_one_out_pp": [
+      18.617021276595743,
+      20.106382978723403
+    ],
+    "holm_p": 3.0000000000000004e-05
+  },
+  "BM25 minus frozen at rank 5": {
+    "articles": 48,
+    "effect_pp": 5.833333333333334,
+    "ci95_pp": [
+      4.0625,
+      7.604166666666668
+    ],
+    "wins_losses_ties": [
+      30,
+      2,
+      16
+    ],
+    "signflip_p": 5e-06,
+    "article_sign_p": 2.4633482098579407e-07,
+    "leave_one_out_pp": [
+      5.531914893617022,
+      6.063829787234043
+    ],
+    "holm_p": 3.0000000000000004e-05
+  },
+  "Position ablation minus frozen at rank 1": {
+    "articles": 48,
+    "effect_pp": 17.083333333333332,
+    "ci95_pp": [
+      13.333333333333334,
+      20.9375
+    ],
+    "wins_losses_ties": [
+      44,
+      3,
+      1
+    ],
+    "signflip_p": 5e-06,
+    "article_sign_p": 2.4647306418046355e-10,
+    "leave_one_out_pp": [
+      16.06382978723404,
+      17.659574468085104
+    ],
+    "holm_p": 3.0000000000000004e-05
+  },
+  "Model concordance minus chance": {
+    "articles": 35,
+    "effect_pp": 2.8571428571428577,
+    "ci95_pp": [
+      -0.5714285714285717,
+      6.2857142857142865
+    ],
+    "wins_losses_ties": [
+      18,
+      11,
+      6
+    ],
+    "signflip_p": 0.14242,
+    "article_sign_p": 0.26493089646101,
+    "leave_one_out_pp": [
+      2.205882352941177,
+      3.529411764705883
+    ],
+    "holm_p": 0.42726
+  },
+  "Model minus overlap concordance": {
+    "articles": 35,
+    "effect_pp": -2.8571428571428568,
+    "ci95_pp": [
+      -8.142857142857144,
+      2.3571428571428563
+    ],
+    "wins_losses_ties": [
+      14,
+      20,
+      1
+    ],
+    "signflip_p": 0.30909,
+    "article_sign_p": 0.39152830513194203,
+    "leave_one_out_pp": [
+      -3.75,
+      -1.764705882352941
+    ],
+    "holm_p": 0.61818
+  },
+  "Supported minus unsupported acceptance": {
+    "articles": 35,
+    "effect_pp": 2.0,
+    "ci95_pp": [
+      -2.0,
+      5.999999999999999
+    ],
+    "wins_losses_ties": [
+      16,
+      11,
+      8
+    ],
+    "signflip_p": 0.36927,
+    "article_sign_p": 0.44206833839416504,
+    "leave_one_out_pp": [
+      1.3235294117647056,
+      2.7941176470588234
+    ],
+    "holm_p": 0.61818
+  }
+}
