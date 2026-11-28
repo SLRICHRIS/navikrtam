@@ -1,4 +1,4 @@
-name: Live evidence review
+name: Evidence review and private entry
 on:
   pull_request:
   push:
@@ -16,6 +16,7 @@ concurrency:
 
 jobs:
   live-review:
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -27,7 +28,6 @@ jobs:
           python-version: "3.12"
       - run: python -m pip install playwright==1.62.0
       - name: Exercise a clean candidate server in Chromium
-        if: github.event_name == 'pull_request'
         env:
           OPENBLAS_NUM_THREADS: "1"
           STREAMLIT_BROWSER_GATHER_USAGE_STATS: "false"
@@ -38,13 +38,25 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --fail --retry 30 --retry-connrefused --retry-delay 1 http://127.0.0.1:8501/_stcore/health
           python tools/probe_review.py --browser-path /usr/bin/google-chrome --url http://127.0.0.1:8501 --expected-revision "$GITHUB_SHA" --output "$RUNNER_TEMP/probe-evidence"
-      - name: Verify deployed revision, article ranking and review download
-        if: github.event_name != 'pull_request'
-        run: python tools/probe_review.py --browser-path /usr/bin/google-chrome --expected-revision "$GITHUB_SHA" --output "$RUNNER_TEMP/probe-evidence" --rollout-wait 360
-      - name: Retain aggregate metrics and successful probe evidence
+      - name: Retain candidate metrics and review evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: review-probe-${{ github.run_attempt }}
           path: ${{ runner.temp }}/probe-evidence/
           if-no-files-found: error
           retention-days: 35
+
+  private-entry:
+    name: Signed-out Streamlit access page
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - run: python -m pip install playwright==1.62.0
+      - name: Verify private deployment leads anonymous visitors to the Streamlit access page
+        run: python tools/probe_review.py --browser-path /usr/bin/google-chrome --private-entry
