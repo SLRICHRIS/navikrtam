@@ -23,8 +23,8 @@ BLANK = "Start blank"
 EXAMPLE_FILES = {WIMBLEDON: "wimbledon.json", HIGH_CASTLE: "request.json"}
 
 
-@st.cache_resource
 def source_revision():
+    # Community Cloud may update the checkout while the process stays alive.
     try:
         revision = subprocess.check_output(
             ["git", "rev-parse", "--verify", "HEAD"],
