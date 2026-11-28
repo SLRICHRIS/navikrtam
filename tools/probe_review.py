@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import time
 
-from playwright.sync_api import sync_playwright, TimeoutError as BrowserTimeout
+from playwright.sync_api import Error as BrowserError, TimeoutError as BrowserTimeout, sync_playwright
 
 QUESTION = "Which room hosts the deployment workshop?"
 PASSAGES = ["The deployment workshop meets in room Cedar.", "Lunch is served in the courtyard."]
@@ -33,8 +33,15 @@ def app_frame(page):
     deadline = time.monotonic() + 60
     while time.monotonic() < deadline:
         for frame in page.frames:
-            if frame.get_by_role("heading", name="navīkṛtam", exact=True).is_visible():
-                return frame
+            try:
+                if frame.get_by_role("heading", name="navīkṛtam", exact=True).is_visible():
+                    return frame
+            except BrowserError as exc:
+                # Community Cloud replaces its loading iframe during navigation.
+                # Discard the obsolete handle and inspect the new frames.
+                if not (frame.is_detached() or "Frame was detached" in str(exc)
+                        or "Execution context was destroyed" in str(exc)):
+                    raise
         page.wait_for_timeout(500)
     raise BrowserTimeout("Application heading did not appear")
 
