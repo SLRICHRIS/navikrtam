@@ -1,0 +1,44 @@
+{
+  "pairs": 700,
+  "articles": 35,
+  "threshold": 0.93,
+  "answerable_selected": 117,
+  "unanswerable_selected": 103,
+  "article_macro": {
+    "true_positive_rate": {
+      "estimate": 0.16714285714285715,
+      "ci95": [
+        0.13285714285714287,
+        0.20428571428571424
+      ]
+    },
+    "false_positive_rate": {
+      "estimate": 0.14714285714285713,
+      "ci95": [
+        0.1114285714285714,
+        0.1828928571428566
+      ]
+    },
+    "paired_concordance": {
+      "estimate": 0.5285714285714286,
+      "ci95": [
+        0.49428571428571433,
+        0.5628928571428569
+      ]
+    },
+    "overlap_concordance": {
+      "estimate": 0.5571428571428573,
+      "ci95": [
+        0.5042857142857141,
+        0.61
+      ]
+    },
+    "model_minus_overlap": {
+      "estimate": -0.028571428571428564,
+      "ci95": [
+        -0.08142857142857142,
+        0.023571428571428577
+      ]
+    }
+  }
+}
